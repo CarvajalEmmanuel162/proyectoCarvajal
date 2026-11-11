@@ -3,7 +3,10 @@ const FormProducto = (
         manejarCambio,
         manejarEnvio,
         manejarCambioImagen,
-        datosForm
+        datosForm,
+        cargando,
+        esEdicion,
+        errores = {}
     }) => {
     return (
         <form onSubmit={manejarEnvio}>
@@ -16,6 +19,7 @@ const FormProducto = (
                     value={datosForm.nombre}
                     onChange={manejarCambio}
                 />
+                {errores.nombre && <span>{errores.nombre}</span>}
             </div>
             <div>
                 <label>Precio:</label>
@@ -25,6 +29,7 @@ const FormProducto = (
                     value={datosForm.precio}
                     onChange={manejarCambio}
                 />
+                {errores.precio && <span>{errores.precio}</span>}
             </div>
             <div>
                 <label>Stock:</label>
@@ -34,16 +39,60 @@ const FormProducto = (
                     value={datosForm.stock}
                     onChange={manejarCambio}
                 />
+                {errores.sock && <span>{errores.stock}</span>}
             </div>
             <div>
-                <label>Imagen:</label>
+                <label>Categoria</label>
+                <select
+                    name="categoria"
+                    value={datosForm.categoria || ""}
+                    onChange={manejarCambio}
+                >
+                    <option value="" disabled>Selecciona una categoría</option>
+                    <option value="guitarra">Guitarra</option>
+                    <option value="amplificadores">Amplificadores</option>
+                    <option value="pedales">Pedales</option>
+                </select>
+                {errores.categoria && <span>{errores.categoria}</span>}
+            </div>
+
+            <div>
+                <label >Descripción</label>
+                <textarea
+                    name="descripcion"
+                    placeholder="Escribe los detalles del producto..."
+                    value={datosForm.descripcion}
+                    onChange={manejarCambio}
+                />
+                {errores.descripcion && <span>{errores.descripcion}</span>}
+            </div>
+
+            <div>
+                <label >{esEdicion ? "Cambiar Imagen (opcional)" : "Imagen del Producto"}</label>
                 <input
                     name="imagen"
                     type="file"
+                    accept="imagen/*"
                     onChange={manejarCambioImagen}
                 />
+                {errores.imagen && <span>{errores.imagen}</span>}
+
+                {esEdicion && datosForm.imagen && (
+                    <div>
+                        <spam>Imagen actual:</spam>
+                        <br />
+                        <img src={datosForm.imagen} alt="Vista pewvia" />
+                    </div>
+                )}
             </div>
-            <button type="submit">Guardar Producto</button>
+
+            <button type="submit" disabled={cargando}>
+                {cargando
+                ? "Procesando..."
+                : esEdicion
+                ? "Guardar Cambios"
+                : "Crear Producto"}
+            </button>
         </form>
     );
 };

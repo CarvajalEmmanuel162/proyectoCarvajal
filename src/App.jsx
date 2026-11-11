@@ -1,8 +1,10 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/layouts/Layout";
 import ItemListContainer from "./components/products/ItemListContainer";
+import Productos from "./components/products/Productos";
 import MostrarDetalle from "./components/products/MostrarDetalle";
 import Carrito from "./page/Carrito";
+import Categorias from "./page/Categorias";
 import "./app.css";
 
 const App = () => {
@@ -10,10 +12,11 @@ const App = () => {
     <>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<h1>Inicio</h1>}/>
+          <Route path="/" element={<Productos/>}/>
           <Route path="/carrito" element={<Carrito />} />
           <Route path="/productos" element={<ItemListContainer />} />
           <Route path="/productos/:id" element={<MostrarDetalle/>} />
+          <Route path="/:idCategoria" element={<Categorias/>} />
         </Route>
       </Routes>
     </>
