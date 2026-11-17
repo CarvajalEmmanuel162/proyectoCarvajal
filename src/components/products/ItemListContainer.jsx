@@ -3,6 +3,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import ItemList from "./ItemList";
 import FormProductoContainer from "./FormProductoContainer";
+import Cupon from "../Cupon";
 import estilo from "./ItemListContainer.module.css";
 
 const ItemListContainer = () => {
@@ -32,45 +33,20 @@ const ItemListContainer = () => {
         obtenerProductos();
     }, []);
 
-    
+    if (cargando)
+        return <div>Cargando productos...</div>;
 
-/*
-    useEffect(() => {
-        const obtenerProductos = async () => {
-            try {
-                const consulta = await getDocs(
-                    collection(db, "productos")
-                );
+    if (error)
+        return <div>Error: {error}</div>
 
-                const datos = consulta.docs.map(documento => ({
-                    ...documento.data(),
-                    id: documento.id
-                }));
+    return (
+        <div className={estilo.cuadro}>
+            <FormProductoContainer />
+            <Cupon />
+            <ItemList productos={productos} />
+        </div>
 
-                setProductos(datos);
-            } catch (error) {
-                setError(error.message);
-            } finally {
-                setCargando(false);
-            }
-        };
-
-        obtenerProductos();
-    }, []);
-*/
-if (cargando)
-    return <div>Cargando productos...</div>;
-
-if (error)
-    return <div>Error: {error}</div>
-
-return (
-    <div className={estilo.cuadro}>
-        <FormProductoContainer />
-        <ItemList productos={productos} />
-    </div>
-
-)
+    )
 }
 
 export default ItemListContainer;

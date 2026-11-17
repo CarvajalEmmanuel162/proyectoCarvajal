@@ -1,18 +1,18 @@
 import { useState, useEffect } from "react";
-import { collection, getDoc } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
 import { db } from   "../firebase/config";
 
 const Cupon = () => {
     const [cupones, setCupones] = useState([]);
-    const[cargando,setCargando] = useState(true);
+    const [cargando,setCargando] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchCupones = async () => {
             try {
                 setCargando(true);
-                const querySnapshot = await getDoc(collection(db, "cupones"));
-                const docs = querySnapshot.doc.map(docSnap => ({
+                const querySnapshot = await getDocs(collection(db, "cupon"));
+                const docs = querySnapshot.docs.map(docSnap => ({
                     id: docSnap.id,
                     ...docSnap.data(),
                 }));
@@ -38,7 +38,7 @@ const Cupon = () => {
                 {error && <div>{error}</div>}
 
                 {!cargando && !error && cupones.length === 0 && (
-                    <p>No hay cupones creados en la base de datos</p>
+                    <p>No hay cupones creados en la base de datos.</p>
                 )}
 
                 {!cargando && !error && cupones.length > 0 && (

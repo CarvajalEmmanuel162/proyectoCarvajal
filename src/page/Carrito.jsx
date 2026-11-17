@@ -13,8 +13,8 @@ const Carrito = () => {
     if (carrito.length === 0) {
         return (
             <div>
-                <img className={estilo.carro} src={`${import.meta.env.BASE_URL}/3447.jpg`} alt="" />
                 <h1>Carrito vacío</h1>
+                <img className={estilo.carro} src={`${import.meta.env.BASE_URL}/3447.jpg`} alt="" />
                 <p>Aquí se mostrarán los productos que agregaste.</p>
             </div>
         );

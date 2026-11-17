@@ -9,6 +9,7 @@ const Nav = () => {
                 <li><Link to="/productos" className={estilo.listado}> Productos</Link></li>
                 <li><Link to="/guitarras" className={estilo.listado}>Guitarras</Link></li>
                 <li><Link to="/amplificadores" className={estilo.listado}>Amplificadores</Link></li>
+                <li><Link to="/panel" className={estilo.listado}>Gestion</Link></li>
             </ul>
         </nav>
     )

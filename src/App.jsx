@@ -5,6 +5,7 @@ import Productos from "./components/products/Productos";
 import MostrarDetalle from "./components/products/MostrarDetalle";
 import Carrito from "./page/Carrito";
 import Categorias from "./page/Categorias";
+import Panel from "./page/Panel";
 import "./app.css";
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
           <Route path="/productos" element={<ItemListContainer />} />
           <Route path="/productos/:id" element={<MostrarDetalle/>} />
           <Route path="/:idCategoria" element={<Categorias/>} />
+          <Route path="/Panel" element={<Panel />} />
         </Route>
       </Routes>
     </>
