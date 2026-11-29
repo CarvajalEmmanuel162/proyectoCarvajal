@@ -1,5 +1,8 @@
 .header {
-    background-color: olivedrab;
+    background-image: var(--fondo-header);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: orange;
     display: flex;
     padding: 5px;

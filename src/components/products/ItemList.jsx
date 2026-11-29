@@ -1,12 +1,15 @@
 import Item from "./Item";
+import estilo from "./ItemList.module.css";
 
-const ItemList = ({productos}) => {
+const ItemList = ({ productos }) => {
     return (
-    <>
-       {productos.map( producto => (
-        <Item key = {producto.id} {...producto} />
-       ))} 
-    </>
+        <>
+            <div className={estilo.container}>
+                {productos.map(producto => (
+                    <Item key={producto.id} {...producto} />
+                ))}
+            </div>
+        </>
     );
 }
 

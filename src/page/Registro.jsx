@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "../firebase/config";
 import { useAuth } from "../context/AuthContext";
@@ -51,11 +51,11 @@ const Registro = () => {
     };
 
     return (
-        <div>
+        <div className="formulario">
             <h2>Crear un nueva cuenta</h2>
-            <form onSubmit={manejarSubmit}>
+            <form className="form" onSubmit={manejarSubmit}>
                 <div>
-                    <label>Nombre</label>
+                    <label>Nombre </label>
                     <input
                         type="text"
                         value={nombre}
@@ -64,7 +64,16 @@ const Registro = () => {
                     />
                 </div>
                 <div>
-                    <label>Correo Electrónico</label>
+                    <label>Apellido </label>
+                    <input
+                        type="text"
+                        value={apellido}
+                        onChange={(evento) => setApellido(evento.target.value)}
+                        required
+                    />
+                </div>
+                <div>
+                    <label>Correo Electrónico </label>
                     <input
                         type="email"
                         value={email}
@@ -72,8 +81,19 @@ const Registro = () => {
                         required
                     />
                 </div>
+                <div>
+                    <label>Contraseña </label>
+                    <input type="password"
+                    value={password}
+                    onChange={(evento) => setPassword(evento.target.value)}
+                    required
+                    placeholder="Mínimo 6 caracteres"
+                    />
+                </div>
                 {error && <p>{error}</p>}
                 <button type="submit">Registrarse</button>
+                <br />
+                 <p>Ya estás registrado?</p> <Link to="/login">Ingresar</Link>
             </form>
         </div>
     );

@@ -2,9 +2,6 @@ import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import ItemList from "./ItemList";
-import FormProductoContainer from "./FormProductoContainer";
-import Cupon from "../Cupon";
-import estilo from "./ItemListContainer.module.css";
 
 const ItemListContainer = () => {
     const [productos, setProductos] = useState([]);
@@ -40,9 +37,7 @@ const ItemListContainer = () => {
         return <div>Error: {error}</div>
 
     return (
-        <div className={estilo.cuadro}>
-            <FormProductoContainer />
-            <Cupon />
+        <div>
             <ItemList productos={productos} />
         </div>
 

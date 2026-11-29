@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase/config";
+import { Link } from "react-router-dom";
+import estilo from "./Productos.module.css";
 
 const Productos = () => {
   const [productos, setProductos] = useState([]);
@@ -34,25 +36,32 @@ const Productos = () => {
     <div>
       <h1>Productos</h1>
 
-      <div className="lista-productos">
+      <div className={estilo.listaProductos}>
         {productos.length === 0 ? (
           <p>No hay productos disponibles.</p>
         ) : (
           productos.map(prod => (
-            <div key={prod.id}>
-              {prod.imagen && (
-                <img
-                  src={prod.imagen}
-                  alt={prod.nombre}
-                  style={{ width: "100px" }}
-                />
-              )}
-              <h3>{prod.nombre}</h3>
-              <p>Categoría: {prod.categoria}</p>
-              <p>Precio: ${prod.precio}</p>
-              <p>Stock: {prod.stock} unidades</p>
-              <hr />
-            </div>
+            <Link
+              key={prod.id}
+              to={`/productos/${prod.id}`}
+              className={estilo.producto}
+            >
+              <div>
+                {prod.imagen && (
+                  <img
+                    src={prod.imagen}
+                    alt={prod.nombre}
+                    style={{ width: "100px" }}
+                  />
+                )}
+
+                <h3>{prod.nombre}</h3>
+                <p>Categoría: {prod.categoria}</p>
+                <p>Precio: ${prod.precio}</p>
+                <p>Stock: {prod.stock} unidades</p>
+                <hr />
+              </div>
+            </Link>
           ))
         )}
       </div>

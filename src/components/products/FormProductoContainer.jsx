@@ -32,6 +32,11 @@ const FormProductoContainer = ({ productoAEditar, onProductoAgregado }) => {
         if (errores[name]) {
             setErrores(prev => ({ ...prev, [name]: null }));
         }
+        //ajuste de altura para el input "descripcion"
+        if (name === "descripcion") {
+            evento.target.style.height = "auto";
+            evento.target.style.height = `${evento.target.scrollHeight}px`;
+        }
     };
 
     const manejarCambioImagen = (evento) => {

@@ -3,7 +3,7 @@ import { db } from '../firebase/config';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 import FormProductContainer from '../components/products/FormProductoContainer';
 import Cupon from '../components/Cupon';
-import styles from './Panel.module.css';
+import estilo from './Panel.module.css';
 
 const Panel = () => {
     const [tabActivo, setTabActivo] = useState('productos');
@@ -63,19 +63,19 @@ const Panel = () => {
     };
 
     return (
-        <div className={styles.container}>
-            <h2 className={styles.title}>Panel de Administración</h2>
+        <div className={estilo.container}>
+            <h2 className={estilo.title}>Panel de Administración</h2>
 
             {/* Navegación por pestañas */}
-            <div className={styles.tabs}>
+            <div className={estilo.tabs}>
                 <button
-                    className={`${styles.tab} ${tabActivo === 'productos' ? styles.activeTab : ''}`}
+                    className={`${estilo.tab} ${tabActivo === 'productos' ? estilo.activeTab : ''}`}
                     onClick={() => setTabActivo('productos')}
                 >
                     Productos
                 </button>
                 <button
-                    className={`${styles.tab} ${tabActivo === 'cupones' ? styles.activeTab : ''}`}
+                    className={`${estilo.tab} ${tabActivo === 'cupones' ? estilo.activeTab : ''}`}
                     onClick={() => setTabActivo('cupones')}
                 >
                     Cupones
@@ -85,23 +85,24 @@ const Panel = () => {
             {/* Contenido según la pestaña activa */}
             {tabActivo === 'productos' && (
                 <section>
-                    <div className={styles.sectionHeader}>
-                        <h3 className={styles.sectionTitle}>Listado de Productos</h3>
-                        <button className={styles.btnPrimary} onClick={abrirModalAgregar}>
+                    <div className={estilo.sectionHeader}>
+                        <h3 className={estilo.sectionTitle}>Listado de Productos</h3>
+                        <button className={estilo.btnPrimary} onClick={abrirModalAgregar}>
                             <span>+</span> Agregar Producto
                         </button>
                     </div>
 
                     {productos.length === 0 ? (
-                        <p className={styles.emptyText}>No hay productos cargados todavía.</p>
+                        <p className={estilo.emptyText}>No hay productos cargados todavía.</p>
                     ) : (
-                        <div className={styles.tableContainer}>
-                            <table className={styles.table}>
+                        <div className={estilo.tableContainer}>
+                            <table className={estilo.table}>
                                 <thead>
                                     <tr>
                                         <th>Imagen</th>
                                         <th>Nombre</th>
                                         <th>Categoría</th>
+                                        <th>Cantidad</th>
                                         <th>Precio</th>
                                         <th style={{ textAlign: 'right' }}>Acciones</th>
                                     </tr>
@@ -113,21 +114,22 @@ const Panel = () => {
                                                 <img
                                                     src={prod.imagen || 'https://via.placeholder.com/50'}
                                                     alt={prod.nombre}
-                                                    className={styles.productImg}
+                                                    className={estilo.productImg}
                                                 />
                                             </td>
                                             <td><strong>{prod.nombre}</strong></td>
                                             <td>{prod.categoria || '-'}</td>
+                                            <td>{prod.stock}</td>
                                             <td>${prod.precio}</td>
                                             <td style={{ textAlign: 'right' }}>
                                                 <button
-                                                    className={styles.btnOutline}
+                                                    className={estilo.btnOutline}
                                                     onClick={() => abrirModalEditar(prod)}
                                                 >
                                                     Editar
                                                 </button>
                                                 <button
-                                                    className={styles.btnDanger}
+                                                    className={estilo.btnDanger}
                                                     onClick={() => eliminarProducto(prod.id)}
                                                 >
                                                     Eliminar
@@ -150,13 +152,13 @@ const Panel = () => {
 
             {/* Modal para agregar o editar producto */}
             {modalAbierto && (
-                <div className={styles.modalOverlay} onClick={cerrarModal}>
-                    <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
-                        <div className={styles.modalHeader}>
-                            <h3 className={styles.sectionTitle}>
+                <div className={estilo.modalOverlay} onClick={cerrarModal}>
+                    <div className={estilo.modalContent} onClick={e => e.stopPropagation()}>
+                        <div className={estilo.modalHeader}>
+                            <h3 className={estilo.sectionTitle}>
                                 {productoAEditar ? 'Editar Producto' : 'Agregar Nuevo Producto'}
                             </h3>
-                            <button className={styles.btnClose} onClick={cerrarModal}>✕</button>
+                            <button className={estilo.btnClose} onClick={cerrarModal}>✕</button>
                         </div>
 
                         <FormProductContainer

@@ -2,3 +2,57 @@
     height: 200px;
     width: 200px;
 }
+
+.carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Columna izquierda */
+.productos {
+    display: flex;
+    flex-direction: column;
+    flex: 2;
+    gap: 15px;
+}
+
+/* Cada producto */
+.lista {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Imagen */
+.lista img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+/* Resumen derecho */
+.resumen {
+    flex: 1;
+    padding: 20px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+}
+
+.botones {
+    height: 30px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.botones button {
+    height: 30px;
+    border-radius: 3px;
+}
+

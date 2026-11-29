@@ -7,4 +7,5 @@
 
 .base outlet{
     height: 500px;
+    align-items: center;
 }
