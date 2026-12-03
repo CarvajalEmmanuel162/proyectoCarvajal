@@ -1,24 +1,53 @@
-.card{
+.card {
     border: 2px solid;
-    width: 400px;
-    height: 300px;
+    border-radius: 5px;
+    width: 315px;
+    height: 250px;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    align-content: center;
+    text-decoration: none;
 }
 
-.foto{
+.foto {
     height: 100px;
     width: 100px;
     object-fit: contain;
     display: block;
-    margin: 10px;
+    margin: 0 auto 0 auto;
+    filter: var(--shImg);
 }
 
-.botones{
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    border: 1px solid rgb(118, 18, 18);
-    margin: 0 15px 5px 15px;
+.card a {
+    text-decoration: none;
+}
+
+.card h2 {
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 215px;
+        height: 245px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-content: center;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 140px;
+        height: 280px;
+    }
+
+    .card h2 {
+        display: block;
+        height: auto;
+        padding: 0;
+    }
 }

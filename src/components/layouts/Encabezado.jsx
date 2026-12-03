@@ -7,7 +7,7 @@ import Tema from "./Tema";
 function Encabezado() {
   const { itemsEnCarrito } = useCarrito();
   const totalItems = itemsEnCarrito();
-  const { user, logout, loading } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <div className={estilo.header}>
@@ -17,12 +17,10 @@ function Encabezado() {
       />
       <h1>IRON STRING</h1>
 
-    {/*Tema claro/oscuro(ver Tema.jsx)*/}
-      <Tema />
 
-    {/*Oculta los botones carrito y logout si no se inicio sesion*/}
+      {/*Oculta los botones carrito y logout si no se inicio sesion*/}
       {!user ? (
-        <div>
+        <div className={estilo.btnAcceso}>
           <Link to="/login">
             <button>Ingresar</button>
           </Link>
@@ -30,9 +28,13 @@ function Encabezado() {
           <Link to="/registro">
             <button>Registrarse</button>
           </Link>
+
+          {/*Tema claro/oscuro(ver Tema.jsx)*/}
+          <Tema />
         </div>
       ) : (
-        <div>
+        <div className={estilo.logueado}>
+          <p>Hola {user.nombre}</p>
           <Link to="/carrito" className={estilo.carrito}>
             <button className={estilo.botonCarrito}>
               <svg
@@ -53,7 +55,28 @@ function Encabezado() {
             </button>
           </Link>
 
-          <button onClick={logout}>Cerrar sesión</button>
+          <button className={estilo.btnLogout} onClick={logout}>
+            <span className={estilo.icoLogout}>
+              <svg
+                xmlns="http://w3.org"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </span>
+            <span className={estilo.textoLogout}>Cerrar sesión</span>
+          </button>
+
+          <Tema />
         </div>
       )}
     </div>

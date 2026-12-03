@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/config";
 import ItemList from "../components/products/ItemList";
+import estilo from "./Categorias.module.css";
 
 const Categorias = () => {
   const { idCategoria } = useParams();
@@ -38,13 +39,15 @@ const Categorias = () => {
   return (
     <div>
       <h1 style={{ textTransform: 'capitalize' }}>{idCategoria}</h1>
-      {cargando ? (
-        <p>Cargando productos...</p>
-      ) : productos.length === 0 ? (
-        <p>No hay productos en esta categoría.</p>
-      ) : (
-        <ItemList productos={productos} />
-      )}
+      <div className={estilo.listado}>
+        {cargando ? (
+          <p>Cargando productos de {idCategoria}</p>
+        ) : productos.length === 0 ? (
+          <p>No hay productos en esta categoría.</p>
+        ) : (
+          <ItemList productos={productos} />
+        )}
+      </div>
     </div>
   );
 };

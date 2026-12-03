@@ -41,7 +41,7 @@ const FormProducto = (
                     value={datosForm.stock}
                     onChange={manejarCambio}
                 />
-                {errores.sock && <span>{errores.stock}</span>}
+                {errores.stock && <span>{errores.stock}</span>}
             </div>
             <div>
                 <label>Categoria </label>
@@ -74,7 +74,7 @@ const FormProducto = (
                 <input
                     name="imagen"
                     type="file"
-                    accept="imagen/*"
+                    accept="image/*"
                     onChange={manejarCambioImagen}
                 />
                 {errores.imagen && <span>{errores.imagen}</span>}

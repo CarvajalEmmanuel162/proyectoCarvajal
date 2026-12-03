@@ -23,7 +23,41 @@
     height: 70px;
     width: 70px;
     margin: 10px;
-    border-radius: 5px; 
+    border-radius: 5px;
+}
+
+.btnAcceso {
+    display: flex;
+    flex-direction: column;
+    width: 90px;
+    height: 100%;
+    justify-content: space-between;
+}
+
+.btnAcceso button {
+    width: 100%;
+}
+
+.logueado {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto;
+}
+
+.logueado .carrito {
+    height: 40px;
+    width: 40px;
+    margin: auto;
+}
+
+.logueado button {
+    height: 30px;
+    margin-right: 2px;
+}
+
+.logueado .botonCarrito {
+    width: 40px;
+    height: 40px;
 }
 
 .carrito {
@@ -71,4 +105,53 @@
     font-size: 12px;
     font-weight: bold;
     pointer-events: none;
+}
+
+.btnLogout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.icoLogout {
+    display: none;
+}
+
+/* En tabletas y móviles (768px o menos) */
+@media (max-width: 768px) {
+    .header {
+        height: auto;
+    }
+
+    .textoLogout {
+        display: none;
+    }
+
+    .btnLogout {
+        display: flex;
+        width: 55px;
+        height: 35px;
+        padding: 8px;
+        /*Hace que el botón quede cuadrado alrededor del icono */
+        background-color: rgb(207, 41, 12);
+        border-radius: 5px;
+    }
+
+    .icoLogout {
+        display: block;
+        color: black;
+    }
+}
+
+@media (max-width: 375px) {
+    h1 {
+        height: auto;
+        padding: 2px;
+    }
+    .logueado {
+        width: 190px;
+    }
 }

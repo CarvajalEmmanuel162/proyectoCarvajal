@@ -1,6 +1,9 @@
 .boton {
-    background-color: transparent;
+    display: flex;
+    height: 40px;
+    width: 40px;
     border: none;
+    background-color: transparent;
     cursor: pointer;
     padding: 8px;
 }
@@ -11,7 +14,16 @@
     fill: transparent;
     stroke: #888;
     stroke-width: 2;
-    transition: all 0.2s ease;
+}
+
+.boton:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.boton:hover .icono {
+    filter: drop-shadow(2px 2px 4px red);
+    transform: scale(1.2);
 }
 
 .activo .icono{

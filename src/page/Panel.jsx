@@ -110,18 +110,18 @@ const Panel = () => {
                                 <tbody>
                                     {productos.map(prod => (
                                         <tr key={prod.id}>
-                                            <td>
+                                            <td data-label="Imagen">
                                                 <img
-                                                    src={prod.imagen || 'https://via.placeholder.com/50'}
+                                                    src={prod.imagen}
                                                     alt={prod.nombre}
                                                     className={estilo.productImg}
                                                 />
                                             </td>
-                                            <td><strong>{prod.nombre}</strong></td>
-                                            <td>{prod.categoria || '-'}</td>
-                                            <td>{prod.stock}</td>
-                                            <td>${prod.precio}</td>
-                                            <td style={{ textAlign: 'right' }}>
+                                            <td data-label="Nombre"><strong>{prod.nombre}</strong></td>
+                                            <td data-label="Categoria">{prod.categoria || '-'}</td>
+                                            <td data-label="Cantidad">{prod.stock}</td>
+                                            <td data-label="Precio">${prod.precio}</td>
+                                            <td data-label="Acciones" style={{ textAlign: 'right' }}>
                                                 <button
                                                     className={estilo.btnOutline}
                                                     onClick={() => abrirModalEditar(prod)}

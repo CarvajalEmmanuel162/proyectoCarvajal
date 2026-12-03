@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useCarrito } from "../../context/CarritoContext";
 import { db } from "../../firebase/config";
-import {doc, getDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import BotonFavorito from "../BotonFavorito";
 import estilo from "./MostrarDetalle.module.css";
 
@@ -37,7 +37,7 @@ const MostrarDetalle = () => {
         fetchProducto();
     }, [id]);
 
-    const manejarAgregarAlCarrito =()  => {
+    const manejarAgregarAlCarrito = () => {
         agregarAlCarrito({ producto, cantidad: 1 });
     };
 
@@ -65,10 +65,12 @@ const MostrarDetalle = () => {
                 <h1>{producto.nombre}</h1>
                 <p className={estilo.precio}>Precio: ${producto.precio}</p>
                 <p>Descripción: {producto.descripcion}</p>
-                <BotonFavorito />
-                <button onClick={manejarAgregarAlCarrito}>Agregar al carrito</button>                
+                <div className={estilo.eleccion}>
+                    <BotonFavorito />
+                    <button onClick={manejarAgregarAlCarrito}>Agregar al carrito</button>
+                </div>
+
             </div>
-            <div className={estilo.botones}></div>
         </div>
     );
 };

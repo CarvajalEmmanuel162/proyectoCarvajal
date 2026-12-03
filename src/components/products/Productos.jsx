@@ -1,60 +1,63 @@
-import { useState, useEffect } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../firebase/config";
 import { Link } from "react-router-dom";
+import { db } from "../../firebase/config";
+import { usePaginacion } from "../../hooks/usePaginacion"; // Verifica esta ruta
+import Paginacion from "../../components/Paginacion"; // Verifica esta ruta
+import { useSearch } from "../../context/SearchContext"; // Verifica esta ruta
 import estilo from "./Productos.module.css";
 
 const Productos = () => {
-  const [productos, setProductos] = useState([]);
-  const [cargando, setCargando] = useState(true);
+  const { busqueda } = useSearch();
 
-  useEffect(() => {
-    const obtenerProductos = async () => {
-      try {
-        const productosRef = collection(db, "productos");
-        const resp = await getDocs(productosRef);
+  // 1. Reemplazamos el useState y useEffect anteriores por tu hook de paginación
+  const {
+    elementos: productos,
+    paginaActual,
+    totalPaginas,
+    cargando,
+    irAPagina,
+  } = usePaginacion({
+    db,
+    nombreColeccion: "productos",
+    tamanoPagina: 6,
+    campoOrden: "nombre",
+    direccionOrden: "asc",
+  });
 
-        const listaProductos = resp.docs.map(doc => ({
-          ...doc.data(),
-          id: doc.id,
-        }));
+  if (cargando && productos.length === 0) {
+    return <p>Cargando productos...</p>;
+  }
 
-        setProductos(listaProductos);
-      } catch (error) {
-        console.error("Error al obtener productos de Firestore:", error);
-      } finally {
-        setCargando(false);
-      }
-    };
-
-    obtenerProductos();
-  }, []);
-
-  if (cargando) return <p>Cargando productos...</p>;
+  // 2. Filtramos los productos de la página actual según lo escrito en el buscador
+  const productosFiltrados = productos.filter(
+    (prod) =>
+      prod.nombre?.toLowerCase().includes(busqueda.toLowerCase()) ||
+      prod.categoria?.toLowerCase().includes(busqueda.toLowerCase())
+  );
 
   return (
     <div>
       <h1>Productos</h1>
 
+      {/* 3. Mantenemos tus clases de CSS Modules y tu <Link> */}
       <div className={estilo.listaProductos}>
-        {productos.length === 0 ? (
-          <p>No hay productos disponibles.</p>
+        {productosFiltrados.length === 0 ? (
+          <p>
+            {busqueda
+              ? `No se encontraron productos para "${busqueda}" en esta página.`
+              : "No hay productos disponibles."}
+          </p>
         ) : (
-          productos.map(prod => (
+          productosFiltrados.map((prod) => (
             <Link
               key={prod.id}
               to={`/productos/${prod.id}`}
               className={estilo.producto}
             >
-              <div>
-                {prod.imagen && (
-                  <img
-                    src={prod.imagen}
-                    alt={prod.nombre}
-                    style={{ width: "100px" }}
-                  />
-                )}
+              {prod.imagen && (
+                <img src={prod.imagen} alt={prod.nombre} />
+              )}
 
+              <div className={estilo.tarjeta}>
                 <h3>{prod.nombre}</h3>
                 <p>Categoría: {prod.categoria}</p>
                 <p>Precio: ${prod.precio}</p>
@@ -65,6 +68,14 @@ const Productos = () => {
           ))
         )}
       </div>
+
+      {/* 4. Agregamos los botones de paginación al final */}
+      <Paginacion
+        paginaActual={paginaActual}
+        totalPaginas={totalPaginas}
+        alCambiarPagina={irAPagina}
+        deshabilitado={cargando}
+      />
     </div>
   );
 };

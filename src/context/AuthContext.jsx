@@ -28,7 +28,6 @@ export const AuthProvider = ({ children }) => {
 
     const auth = getAuth();
 
-    // Recuperar usuario y rol desde Firebase
     const obtenerUsuario = async (currentUser) => {
         if (!currentUser) {
             setUser(null);
@@ -38,13 +37,14 @@ export const AuthProvider = ({ children }) => {
         const userDocRef = doc(db, "usuarios", currentUser.uid);
         const userDocSnap = await getDoc(userDocRef);
 
-        const rol = userDocSnap.exists()
-            ? userDocSnap.data().rol
-            : "usuario";
+        const datosUsuario = userDocSnap.exists()
+            ? userDocSnap.data()
+            : {};
 
         const usuarioCompleto = {
             ...currentUser,
-            rol: rol || "usuario",
+            nombre: datosUsuario.nombre || "",
+            rol: datosUsuario.rol || "usuario",
         };
 
         setUser(usuarioCompleto);

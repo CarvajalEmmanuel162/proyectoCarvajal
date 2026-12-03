@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from   "../firebase/config";
+import { db } from "../firebase/config";
 import estilo from "./Cupon.module.css"
 
 const Cupon = () => {
     const [cupones, setCupones] = useState([]);
-    const [cargando,setCargando] = useState(true);
+    const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -44,11 +44,6 @@ const Cupon = () => {
 
                 {!cargando && !error && cupones.length > 0 && (
                     <section>
-                        <div>
-                            <h2>Cupones activos: <span>{cupones.length}</span>
-                            </h2>
-                        </div>
-
                         <div className={estilo.cupones}>
                             {cupones.map(cupon => (
                                 <article key={cupon.id}>

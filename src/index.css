@@ -20,6 +20,8 @@
     --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
     --mono: ui-monospace, Consolas, monospace;
     --col: #4706be;
+    --shImg: drop-shadow(10px 10px 10px #689108);
+    --hr-3D: 1px solid rgba(255, 255, 255, 0.7);
 
     /*Se define fondos para heder y formularios en modo claro*/
     --fondo-header: url("./assets/background-speakers-metal.png");
@@ -54,6 +56,8 @@
         rgb(59, 7, 247) 0 10px 15px -3px,
         rgba(218, 7, 7, 0.425) 0 4px 6px -2px;
     --col: #ff0000;
+    --shImg: drop-shadow(10px 10px 10px #e00202);
+    --hr-3D: 1px solid rgba(71, 70, 70, 0.7);
 
     /*Se define fondo para header y formulario modo oscuro*/
     --fondo-header: url("./assets/cubierta-altavoz-metalica.png");
@@ -142,4 +146,10 @@ button:hover {
     background: var(--bg);
     border-radius: 20px;
     padding: 0 10px;
+}
+
+@media(max-width: 480px) {
+    .form {
+        display: flex;
+    }
 }

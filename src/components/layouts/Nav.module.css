@@ -1,4 +1,4 @@
-.nav {
+/* .nav {
     background-color: olivedrab;
     color: rgb(0, 0, 0);
     border: 1.5px solid red;
@@ -25,4 +25,130 @@
     transform: scale(1.05);
     background: olivedrab;
     color: black;
+} */
+
+
+/* Navegación */
+.nav {
+    position: relative;
+}
+
+/* Botón hamburguesa */
+.botonMenu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+/* Lista */
+.lista {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.listado {
+    display: flex;
+    text-decoration: none;
+    color: var(--text);
+    width: 150px;
+    height: 28px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgb(0, 0, 0);
+    border-top: none;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+
+.listado:has(.searchForm:focus-within) {
+    position: fixed;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 56px;
+    border-top: 2px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    background-color: var(--bg, #ffffff);
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.searchForm {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.searchForm:focus-within {
+    padding: 0 16px;
+}
+
+.searchForm .searchInput {
+    display: flex;
+    width: 90%;
+    height: 100%;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+.searchForm:focus-within .searchInput {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .botonMenu {
+        display: block;
+    }
+
+    .lista {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+        width: 150px;
+        padding: 20px;
+
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+
+        z-index: 1000;
+    }
+
+    .lista.abierta {
+        display: flex;
+    }
+
+    .lista li {
+        width: 100%;
+        text-align: center;
+    }
 }

@@ -37,7 +37,7 @@ const Carrito = () => {
 
                             <div className={estilo.detalle}>
                                 <h3>{item.nombre}</h3>
-                                <p>${(item.precio * item.cantidad).toFixed(2)}</p>
+                                <p>${(item.precio * item.cantidad)}</p>{/*.toFixed(2)*/}
 
                                 <div className={estilo.botones}>
                                     <button onClick={() => decrementarCantidad(item.id)}>
