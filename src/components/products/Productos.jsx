@@ -1,61 +1,87 @@
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../../firebase/config";
-import { usePaginacion } from "../../hooks/usePaginacion"; // Verifica esta ruta
-import Paginacion from "../../components/Paginacion"; // Verifica esta ruta
-import { useSearch } from "../../context/SearchContext"; // Verifica esta ruta
+import { Link } from "react-router-dom";
+import { useSearch } from "../../context/SearchContext";
+import Paginacion from "../../components/Paginacion";
 import estilo from "./Productos.module.css";
 
 const Productos = () => {
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [paginaActual, setPaginaActual] = useState(1);
   const { busqueda } = useSearch();
 
-  // 1. Reemplazamos el useState y useEffect anteriores por tu hook de paginación
-  const {
-    elementos: productos,
-    paginaActual,
-    totalPaginas,
-    cargando,
-    irAPagina,
-  } = usePaginacion({
-    db,
-    nombreColeccion: "productos",
-    tamanoPagina: 6,
-    campoOrden: "nombre",
-    direccionOrden: "asc",
+  const tamanoPagina = 4; // Productos por página
+
+  //  Traemos TODOS los productos una sola vez
+  useEffect(() => {
+    const obtenerProductos = async () => {
+      try {
+        const productosRef = collection(db, "productos");
+        const q = query(productosRef, orderBy("nombre", "asc"));
+        const resp = await getDocs(q);
+
+        const listaProductos = resp.docs.map((doc) => ({
+          ...doc.data(),
+          id: doc.id,
+        }));
+
+        setProductos(listaProductos);
+      } catch (error) {
+        console.error("Error al obtener productos de Firestore:", error);
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    obtenerProductos();
+  }, []);
+
+  //  Cada vez que cambia la búsqueda, volvemos a la página 1 de los resultados
+  useEffect(() => {
+    setPaginaActual(1);
+  }, [busqueda]);
+
+  if (cargando) return <p>Cargando productos...</p>;
+
+  //  Filtramos sobre TODO el catálogo de Firebase
+  const productosFiltrados = productos.filter((prod) => {
+    if (!busqueda.trim()) return true; // Si no hay búsqueda, pasan todos
+    const termino = busqueda.toLowerCase();
+    return (
+      prod.nombre?.toLowerCase().includes(termino) ||
+      prod.categoria?.toLowerCase().includes(termino)
+    );
   });
 
-  if (cargando && productos.length === 0) {
-    return <p>Cargando productos...</p>;
-  }
-
-  // 2. Filtramos los productos de la página actual según lo escrito en el buscador
-  const productosFiltrados = productos.filter(
-    (prod) =>
-      prod.nombre?.toLowerCase().includes(busqueda.toLowerCase()) ||
-      prod.categoria?.toLowerCase().includes(busqueda.toLowerCase())
+  //  Calculamos las páginas en base a los productos filtrados
+  const totalPaginas = Math.ceil(productosFiltrados.length / tamanoPagina);
+  const indiceInicio = (paginaActual - 1) * tamanoPagina;
+  const productosVisibles = productosFiltrados.slice(
+    indiceInicio,
+    indiceInicio + tamanoPagina
   );
 
   return (
     <div>
       <h1>Productos</h1>
 
-      {/* 3. Mantenemos tus clases de CSS Modules y tu <Link> */}
       <div className={estilo.listaProductos}>
-        {productosFiltrados.length === 0 ? (
+        {productosVisibles.length === 0 ? (
           <p>
             {busqueda
-              ? `No se encontraron productos para "${busqueda}" en esta página.`
+              ? `No se encontraron productos para "${busqueda}".`
               : "No hay productos disponibles."}
           </p>
         ) : (
-          productosFiltrados.map((prod) => (
+          productosVisibles.map((prod) => (
             <Link
               key={prod.id}
               to={`/productos/${prod.id}`}
               className={estilo.producto}
             >
-              {prod.imagen && (
-                <img src={prod.imagen} alt={prod.nombre} />
-              )}
+              {prod.imagen && <img src={prod.imagen} alt={prod.nombre} />}
 
               <div className={estilo.tarjeta}>
                 <h3>{prod.nombre}</h3>
@@ -69,13 +95,15 @@ const Productos = () => {
         )}
       </div>
 
-      {/* 4. Agregamos los botones de paginación al final */}
-      <Paginacion
-        paginaActual={paginaActual}
-        totalPaginas={totalPaginas}
-        alCambiarPagina={irAPagina}
-        deshabilitado={cargando}
-      />
+      {/* Solo mostramos la paginación si hay más de 1 página de resultados */}
+      {totalPaginas > 1 && (
+        <Paginacion
+          paginaActual={paginaActual}
+          totalPaginas={totalPaginas}
+          alCambiarPagina={(nuevaPagina) => setPaginaActual(nuevaPagina)}
+          deshabilitado={cargando}
+        />
+      )}
     </div>
   );
 };

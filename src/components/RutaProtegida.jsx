@@ -9,9 +9,6 @@ const RutaProtegida = ({ children, rolesPermitidos }) => {
     if (loading)
         return <div>Cargando...</div>;
 
-    // if (!user || (rolesPermitidos && !rolesPermitidos.includes(user.rol)))
-    //     return <Navigate to="/login" />;
-
     if (!user) {
         return <Navigate to="/login" state={{ from: location }} replace />
     }
