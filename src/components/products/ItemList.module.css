@@ -14,7 +14,7 @@
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 454px) {
     .container {
         grid-template-columns: repeat(2, 1f);
         padding: 5px;
@@ -24,10 +24,10 @@
     }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 452px) {
     .container {
         grid-template-columns: repeat(2, 1fr);
-        justify-content: center;
+        justify-items: center;
         margin: 0 auto;
         width: 95%;
     }
